@@ -1,0 +1,50 @@
+:root{
+    --coulorPrincipale :#1D52AF;
+    --coulourFont : #F1F8FF;
+    --shadow : #8585857c;
+    --boxShadow :rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+}
+#forms{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    max-width: 100%;
+}
+.formStyle{
+    background-color: var(--coulourFont);
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+input{
+    margin-bottom: 1rem;
+    padding: 0.7rem;
+    border-radius: 5px;
+}
+input[type="submit"]{
+    background-color: var(--coulorPrincipale);
+    color: #fff;
+    font-size: 1.5rem;
+}
+#supprimerModifier{
+    justify-content: center;
+    display: flex;
+}
+.btnSupprimerActivite{
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+select{
+    margin-bottom: 2rem;
+    height: 2.5rem;
+    border-radius: 5px;
+}
+.btnRetour{
+    align-self: start;
+}

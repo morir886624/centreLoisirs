@@ -1,0 +1,364 @@
+/* ===================== Variables globales ===================== */
+:root{
+    --coulorPrincipale :#1D52AF; /* Couleur principale utilisée pour les titres, icônes, boutons */
+    --coulourFont : #F1F8FF;     /* Couleur de fond claire */
+    --shadow : #8585857c;        /* Ombre douce pour les éléments */
+    --boxShadow :rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px; /* Ombre pour les cartes */
+    --rowOdd:  #a6cbe775;        /* Couleur des lignes impaires dans les tableaux */
+}
+
+/* ===================== Sélection de texte ===================== */
+::selection{
+    color:var(--coulorPrincipale);
+    background-color: var(--coulourFont);
+}
+
+/* ===================== Alertes ===================== */
+.alert.success { background: #e8f7ee; color: #0c6b2b; border: 1px solid #bfe7cc; }
+.alert.error   { background: #fde8ea; color: #7d1c25; border: 1px solid #f3b7bd; }
+.alert.info    { background: #e9f2ff; color: #113a7d; border: 1px solid #c6dbff; }
+
+/* ===================== Liens et boutons ===================== */
+a{
+    text-decoration: none;
+}
+button{
+    border: none;
+    background-color: transparent;
+}
+
+/* ===================== Section tableau de bord ===================== */
+.secPremiere{
+    max-width: 100%;
+    background-color: var(--coulourFont);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding:2rem;
+}
+.titrePre{
+    width: 100%;
+    margin-bottom:2rem ;
+}
+.containerSecPre{
+    gap: 1rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+.divsSecPre{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    max-width: 100%;
+    background-color: #fff;
+    box-shadow: var(--shadow) 4px 7px 9px;
+    padding: 1rem;
+    border-radius: 10px;
+}
+h1,h2,h3{
+    color: var(--coulorPrincipale);
+    margin: 0;
+    text-align: left;
+}
+.divDonnee span{
+    margin: 0;
+    color: var(--coulorPrincipale);
+    font-size: 2rem;
+    font-weight: 600;
+}
+p{
+    margin: 0;
+}
+i{
+    font-size: 3rem;
+    color: var(--coulorPrincipale);
+    margin-left: 10px;
+}
+
+/* ===================== Section analyse ===================== */
+.secAnalyse{
+    max-width: 100%;
+    margin: 50px;
+}
+.evoPop{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    padding: 1rem 0;
+}
+.evo, .pop, .parAge{
+    background-color: var(--coulourFont);
+    padding: 0.5rem;
+    min-height: 200px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* ===================== Activités ===================== */
+#mainActivite, #secHeroAdherents, #listAdherents, #secActivite, #secSeances, #seances,
+#secParticipation, #secHeroParticipe{
+    margin: 1rem 2rem;
+}
+.rechercheButton{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0;
+}
+.buttons{
+    background-color: var(--coulorPrincipale);
+    padding: 8px 20px ;
+    color: #fff;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    box-shadow:var(--boxShadow);
+}
+.inputRecherche{
+    border: 2px solid #0000002a;
+    padding: 5px 20px ;
+    border-radius: 5px;
+    box-shadow:var(--boxShadow);
+}
+.containActivite{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin: 3rem 0;
+}
+.packActivite{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    max-width: 100%;
+    height: 200px;
+    padding: 1rem;
+    box-shadow:var(--boxShadow);
+    border-radius: 5px;
+    background-color: var(--coulourFont);
+}
+.recherche .btnRecherche{
+    border-radius: 1rem;
+    font-size: 1rem;
+    padding: 0.4rem 1rem;
+    border: none;
+}
+.recherche input{
+    margin: 0;
+}
+/* ===================== Adhérents ===================== */
+#listAdherents{
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.tableau{
+    width: 100%;
+}
+.tableau thead, tbody{
+    background-color: var(--coulourFont);
+}
+.tableau thead tr, tbody tr{
+    margin: 1rem;
+}
+.tableau thead tr th, tbody tr td{
+    padding: 0.2rem 1.4rem;
+    text-align: left;
+}
+.tableau thead tr{
+    color: var(--coulorPrincipale);
+    padding: 0.2rem 1.4rem;
+    font-size: 20px;
+    text-align: center;
+}
+/* Corps du tableau : zébrage */
+.tableau tbody tr:nth-child(odd){
+    background-color: var(--rowOdd);
+}
+.actionIcons{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0 auto;
+}
+.icons{
+    padding:1rem 0.5rem;
+    background-color: var(--rowOdd);
+    border-radius: 1rem;
+    margin: 5px;
+    transition: all 0.3s ease-out;
+}
+.icons:hover{
+    color: var(--coulourFont);
+    background-color: var(--coulorPrincipale);
+}
+.supprimerModifier{
+    display: flex; 
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ===================== Séances ===================== */
+#seances{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    row-gap: 2rem;
+    column-gap: 2rem;
+}
+.packSeances{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    max-width: 100%;
+    height: 200px;
+    padding: 1rem;
+    box-shadow:var(--boxShadow);
+    border-radius: 5px;
+    background-color: var(--coulourFont);
+}
+.packSeances span{
+    color: var(--coulorPrincipale);
+    float: right;
+    font-weight: 600;
+}
+
+/* ===================== Responsive tablette ===================== */
+@media  (max-width: 1024px){
+    .containerSecPre{
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 1rem;
+    }
+    .evoPop{
+        width: 100%;
+    }
+    #seances{
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+/* ===================== Responsive mobile ===================== */
+@media  (max-width: 768px) {
+    .containerSecPre{
+        width: 100%;
+        gap: 0.5rem;
+    }
+    .secPremiere{
+        padding: 1rem;
+    }
+    .divsSecPre{
+        justify-content: space-around;
+        padding: 0.5rem;
+    }
+    .divDonnee{
+        text-align: center;
+    }
+    .secAnalyse{
+        padding:1rem 2rem;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .evoPop{
+        flex-direction: column;
+    }
+    .evo, .pop, .parAge{
+        width: 100%;
+    }
+    i{
+        font-size: 1.5rem;
+    }
+    p{
+        font-size: 0.8rem;
+    }
+    h1{
+        font-size: 1.5rem;
+    }
+    .divDonnee span{
+        font-size: 1rem;
+    }
+    h2{
+        font-size: 1.3rem;
+    }
+    h3{
+        font-size: 1rem;
+    }
+    .buttons{
+        font-size: 0.7rem;
+    }
+
+    /* Activités */
+    .containActivite{
+        grid-template-columns:repeat(2,1fr) ;
+    }
+    .packActivite{
+        max-width: 100%;
+        max-height: 150px;
+    }
+    .recherche{
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+    .rechercheButton{
+        justify-content: flex-end;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .recherche input, .recherche input[type="submit"]{
+        margin: 0;
+        font-size: 0.8rem;
+    }
+
+    #mainActivite, 
+    #secHeroAdherents, 
+    #listAdherents, 
+    #secActivite, 
+    #secSeances, 
+    #seances, 
+    #secParticipation, 
+    #secHeroParticipe{
+    margin: 1rem;
+    }
+    .supprimerModifier{
+        gap: 0;
+    }
+    .icons{
+        font-size: 1rem;
+    }
+    /* *******page adhérents********* */
+    .tableau thead tr th,.tableau tbody tr td{
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
+        text-align: center;
+    }
+    .tableau thead tr{
+        font-size: 0.7rem;
+        text-align: center;
+    }
+    .actionIcons{
+        display: inline-block;
+        font-size: 1rem;
+    }
+
+
+
+    /* *******page séance********* */
+    #seances{
+        grid-template-columns: repeat(2,1fr);
+        gap: 0.5rem;
+    }
+    /* *******page participe********* */
+
+    #secParticipation{
+        display: flex;
+        justify-content: center;
+    }
+}

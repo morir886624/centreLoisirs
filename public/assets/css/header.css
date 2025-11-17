@@ -1,0 +1,223 @@
+/* ===================== Importation de la police Poppins ===================== */
+@font-face {
+  font-family: "Poppins";
+  src:
+    local("Poppins"),
+    url("../fonts/Poppins-Bold.ttf") format("ttf") tech(color-COLRv1),
+    url("../fonts/Poppins-ExtraBold.ttf") format("ttf"),
+    url("../fonts/Poppins-SemiBold.ttf") format("ttf"),
+    url("../fonts/Poppins-Regular.ttf") format("ttf");
+}
+
+/* ===================== Variables globales ===================== */
+:root{
+  --coulorPrincipale :#1D52AF; /* Couleur principale */
+  --coulourFont : #F1F8FF;     /* Couleur de fond */
+  --shadow : #858585;          /* Ombre pour les éléments */
+}
+
+/* ===================== Corps et liens ===================== */
+body, a{
+  font-family: "Poppins" , "Sans-serif"; /* Police principale */
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ===================== Header principal ===================== */
+.header-menu-mobile{
+  display: none; /* Menu mobile masqué par défaut */
+}
+.icons-menu{
+  display: none; /* Icônes de menu masquées par défaut */
+}
+header{
+  max-width: 100vw;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow) 0px 0px 10px;
+  border-radius: 0 0 10px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--coulourFont);
+  padding: 5px 30px;
+}
+
+/* ===================== Navigation ===================== */
+nav{
+  width: 100%;
+}
+nav ul{
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  gap: 60px;
+}
+nav ul li{ 
+  font-weight: 600;
+  list-style: none;
+}
+nav ul li a{
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 20px;
+  transition: 0.3s;
+}
+nav ul li a:hover{
+  color: var(--coulorPrincipale);
+}
+
+/* ===================== Logo et icônes ===================== */
+.img-logo img{
+  width:70px;
+  transition: 0.3s;
+}
+.img-logo img:hover{
+  cursor: pointer;
+  transform: scale(1.1);
+}
+.img-us-moon{
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.img-moon{
+  width: 45px;
+  margin-left:20px ;
+  transition: 0.3s;
+}
+.img-us{
+  width: 45px;
+  transition: 0.3s;
+}
+.img-moon:hover,
+.img-us:hover{
+  cursor: pointer;
+  transform: scale(1.1);
+}
+
+/* ===================== Accessibilité ===================== */
+a:focus, img:focus{
+  outline: 2px solid black;
+}
+
+/* ===================== Responsive tablette ===================== */
+@media  (max-width: 1024px){
+  header {
+    height: 100px;
+    justify-content: space-between;
+    padding: 0 10px;
+    direction: rtl;
+  }
+  .header-menu-mobile {
+    display: flex;
+    background: none;
+    border: none;
+    z-index: 11;
+  }
+  .img-logo img{
+    width: 90px;
+    z-index: 102;
+  }
+  .img-logo{
+    z-index: 12;
+  }
+  nav {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0px;
+    height: 100vh;
+    width: 100vw;
+    background: var(--coulourFont);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+  }
+  nav ul {
+    flex-direction: column;
+    padding: 0;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  nav ul li a{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+  .icons-menu{
+    display: block;
+  }
+  nav.active {
+    display: flex;
+  }
+  .img-us-moon{
+    display: none;
+  }
+  .img-us-moon-tab{
+    display: flex;
+    align-items: center;
+  }
+  .img-moon{
+    width: 45px;
+    margin:0 20px 0 0;
+  }
+  span.material-symbols-outlined{
+    display: flex;
+    justify-content: center;
+    font-size: 60px;
+    color: var(--text-color);
+  }
+}
+
+/* ===================== Responsive mobile ===================== */
+@media  (max-width: 768px) {
+  .icons-menu{
+    display: flex;
+    justify-content: center;
+  }
+  header {
+    height: 60px;
+    direction: ltr;
+    padding: 10px 0;
+  }
+  .img-logo img {
+    max-width: 70px;
+  }
+  .header-menu-mobile {
+    display: none;
+  }
+  nav {
+    display: block;
+    height: 0;
+  }
+  nav ul {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--coulourFont);
+    display: grid;
+    margin: 0;
+    grid-template-columns: repeat(5,1fr);
+    gap: 5px;
+  }
+  nav ul li a{
+    display: block;
+    place-items: center;
+    font-size: 10px;
+  }
+  nav ul li{
+    display: flex;
+    justify-content: center;
+    border-top:5px solid var(--coulorPrincipale);
+  }
+  span.material-symbols-outlined{
+    font-size: 30px;
+  }
+}

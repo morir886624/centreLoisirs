@@ -1,0 +1,35 @@
+:root{
+    --coulorPrincipale :#1D52AF;
+    --coulourFont : #F1F8FF;
+}
+footer{
+    background-color: var(--coulourFont);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px ;
+    height: 90px;
+    bottom: 0;
+    max-width: 100%;
+}
+
+.divLogo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.divLogo :first-child{
+    color: var(--coulorPrincipale);
+    font-weight: bold;
+    margin: 0;
+}
+
+@media  (max-width: 768px) {
+    footer{
+        flex-direction: column;
+        margin-bottom: 45px;
+    }
+    footer p{
+        font-size: 0.8rem;
+    }
+}
